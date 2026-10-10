@@ -177,6 +177,8 @@ The **Webex Meeting Qualities** input is used to fetch the data from [Webex Meet
 
 The same input also writes each ended meeting instance it finds, as sourcetype `cisco:webex:meeting:instances`.  An instance carries its own id, which the quality records call `meetingInstanceId`, along with `meetingSeriesId` and `scheduledMeetingId`, which link it to the scheduled meeting in `cisco:webex:meetings`.
 
+Each quality record it writes also carries its meeting's `scheduledMeetingId`, which the API does not include in quality data.
+
 The `Start Time` is required. Set the starting date and time to fetch meeting quality data. The Start time is inclusive and should be in the format YYYY-MM-DDTHH:MM:SSZ (example:2023-01-01T00:00:00Z). Due to the Webex API limitation, Quality information may be retrieved for up to 7 days. The Start Time **MUST** be within 7 days from the current time.
 
 The `End Time` is optional. If you set it to be a specific date, only data within the time range from Start time to End time will be ingested. The format should be YYYY-MM-DDTHH:MM:SSZ (example:2023-02-01T00:00:00Z). Leave it blank if an ongoing ingestion mode is needed.

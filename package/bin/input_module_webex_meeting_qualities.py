@@ -118,6 +118,12 @@ def collect_events(helper, ew):
                 # write the meeting qualities data into Splunk
                 try:
                     for meetings_quality in meetings_qualities_data_list:
+                        # A quality record knows only its meeting instance.  Carry the
+                        # instance's scheduledMeetingId onto it as well, the same way the
+                        # meetings input adds query_hostEmail, so that quality data can be
+                        # tied to the scheduled meeting it belongs to without a join.
+                        if meeting.get("scheduledMeetingId"):
+                            meetings_quality["scheduledMeetingId"] = meeting["scheduledMeetingId"]
                         # set the joinTime as event timestamp
                         event_start_time = datetime.strptime(meetings_quality["joinTime"], "%Y-%m-%dT%H:%M:%S.%fZ")
                         event_time = (event_start_time - datetime(1970, 1, 1)).total_seconds()
